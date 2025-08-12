@@ -1,0 +1,273 @@
+/* إعدادات أساسية لضمان تناسق المظهر */
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: #f0f4f8; /* خلفية رمادية فاتحة */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    color: #333;
+    position: relative;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+}
+
+#start-screen {
+    background-color: white;
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.logo {
+    max-width: 150px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    color: #004422;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: right;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #004422;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 16px;
+    font-family: 'Cairo', sans-serif;
+}
+
+#start-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background-color: #006633;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    font-family: 'Cairo', sans-serif;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#start-btn:hover {
+    background-color: #004422;
+}
+
+/* كلاس لإخفاء العناصر */
+.hidden {
+    display: none !important;
+}
+
+/* --- أنماط لوحة النقاط --- */
+#player-stats {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    background-color: #006633;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    z-index: 50;
+    display: none;
+}
+
+#player-stats span {
+    display: block;
+    margin-bottom: 3px;
+}
+#player-score {
+    background-color: #fdd835;
+    color: #333;
+    padding: 2px 5px;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+/* --- أنماط مشهد اللعبة --- */
+.game-stage {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.scene-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.options-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.option-btn {
+    flex-grow: 1;
+    flex-basis: 45%;
+    padding: 15px 20px;
+    border: 2px solid #006633;
+    background-color: #fff;
+    color: #006633;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.option-btn:hover {
+    background-color: #006633;
+    color: #fff;
+    transform: scale(1.03);
+}
+
+.feedback-message {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+    display: none;
+}
+
+.feedback-message.correct {
+    background-color: #28a745;
+}
+
+.feedback-message.incorrect {
+    background-color: #dc3545;
+}
+
+/* --- أنماط صندوق الترحيب (Modal) --- */
+.modal {
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    direction: rtl;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 400px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h2 {
+    color: #006633;
+    margin-bottom: 10px;
+}
+
+.modal-content p {
+    color: #555;
+    font-size: 16px;
+}
+
+#close-modal-btn {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    background-color: #006633;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#close-modal-btn:hover {
+    background-color: #004422;
+}
+
+/* --- أنماط شاشة الانتقال --- */
+.transition-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 99;
+    text-align: center;
+}
+
+.transition-image {
+    max-width: 80%;
+    max-height: 70%;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.transition-button {
+    padding: 15px 30px;
+    border: none;
+    background-color: #006633;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.transition-button:hover {
+    background-color: #004422;
+}
+
+/* التجاوب مع الأجهزة الصغيرة */
+@media (max-width: 600px) {
+    .options-container {
+        flex-direction: column;
+    }
+}

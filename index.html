@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رحلتي في الإسلامية</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="game-container">
+        <div id="start-screen">
+            <img src="logo.png" alt="شعار الجامعة الإسلامية" class="logo">
+            <h1>أهلاً بك في رحلتك الافتراضية</h1>
+            <p>قبل أن تبدأ، يرجى إدخال بياناتك للمشاركة في السحب على المنح الدراسية.</p>
+
+            <form id="player-form">
+                <div class="form-group">
+                    <label for="name">الاسم الكامل:</label>
+                    <input type="text" id="name" placeholder="مثال: أحمد علي" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">رقم الجوال:</label>
+                    <input type="tel" id="phone" placeholder="مثال: 059xxxxxxx" required>
+                </div>
+                <div class="form-group">
+                    <label for="tawjihi-year">سنة التوجيهي:</label>
+                    <input type="number" id="tawjihi-year" placeholder="مثال: 2024" required>
+                </div>
+                <button type="submit" id="start-btn">ابدأ الرحلة!</button>
+            </form>
+        </div>
+
+        <div id="game-scene" class="hidden">
+             <div id="player-stats">
+                <span id="player-name"></span>
+                <span id="player-score"></span>
+            </div>
+            
+            <div id="gate-scene" class="game-stage hidden">
+                <img src="hares 1.png" alt="حارس الجامعة يرحب بالطالب" class="scene-image">
+                <div class="options-container gate-options">
+                    <button class="option-btn" data-answer="1978">1978</button>
+                    <button class="option-btn" data-answer="1982">1982</button>
+                    <button class="option-btn" data-answer="1960">1960</button>
+                    <button class="option-btn" data-answer="1990">1990</button>
+                </div>
+                <div id="gate-feedback" class="feedback-message"></div>
+            </div>
+
+            <div id="transition-screen-gate-library" class="transition-screen hidden">
+                <img src="gate_to_library.png" alt="الانتقال إلى المكتبة المركزية" class="transition-image">
+                <button id="go-to-library-btn" class="transition-button">إلى المكتبة المركزية</button>
+            </div>
+
+            <div id="library-scene" class="game-stage hidden">
+                
+                <div id="library-quiz-1">
+                    <img src="library_question.png" alt="سؤال موظف الاستقبال الأول" class="scene-image">
+                    <div class="options-container library-options-1">
+                        <button class="option-btn" data-answer="50">أكثر من 50 ألف كتاب</button>
+                        <button class="option-btn" data-answer="100">أكثر من 100 ألف كتاب</button>
+                        <button class="option-btn" data-answer="10">أقل من 10 آلاف كتاب</button>
+                        <button class="option-btn" data-answer="200">أكثر من 200 ألف كتاب</button>
+                    </div>
+                    <div id="library-feedback-1" class="feedback-message"></div>
+                </div>
+
+                <div id="library-quiz-2" class="hidden">
+                    <img src="library_question_2.png" alt="سؤال موظف الاستقبال الثاني" class="scene-image">
+                    <div class="options-container library-options-2">
+                        <button class="option-btn" data-answer="yes-quiet-rooms">نعم، يوجد قاعات هادئة للدراسة</button>
+                        <button class="option-btn" data-answer="no-books-only">لا، المكتبة للكتب فقط</button>
+                        <button class="option-btn" data-answer="no-meetings-only">لا، فقط للاجتماعات</button>
+                        <button class="option-btn" data-answer="yes-staff-only">نعم، لكن فقط للموظفين</button>
+                    </div>
+                    <div id="library-feedback-2" class="feedback-message"></div>
+                </div>
+
+                <div id="library-quiz-3" class="hidden">
+                    <img src="library_question_3.png" alt="سؤال موظف الاستقبال الثالث" class="scene-image">
+                    <div class="options-container library-options-3">
+                        <button class="option-btn" data-answer="private-lessons">تقدم الدروس الخصوصية</button>
+                        <button class="option-btn" data-answer="write-research">تكتب البحث بدلاً عنك</button>
+                        <button class="option-btn" data-answer="provide-resources">توفر مصادر ومراجع متنوعة</button>
+                        <button class="option-btn" data-answer="give-lectures">تقدم محاضرات</button>
+                    </div>
+                    <div id="library-feedback-3" class="feedback-message"></div>
+                </div>
+
+                <div id="library-quiz-4" class="hidden">
+                    <img src="library_question_4.png" alt="سؤال موظف الاستقبال الرابع" class="scene-image">
+                    <div class="options-container library-options-4">
+                        <button class="option-btn" data-answer="no-paper-only">لا، كل المواد ورقية فقط</button>
+                        <button class="option-btn" data-answer="yes-ebooks">نعم، توفر كتب إلكترونية</button>
+                        <button class="option-btn" data-answer="only-digital-magazines">فقط المجلات الرقمية</button>
+                        <button class="option-btn" data-answer="no-digital-materials">لا تقدم أي مواد رقمية</button>
+                    </div>
+                    <div id="library-feedback-4" class="feedback-message"></div>
+                </div>
+                
+            </div>
+
+        </div>
+    </div>
+
+    <div id="welcome-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="welcome-message"></h2>
+            <p>هيا بنا لتبدأ رحلتك في الجامعة!</p>
+            <button id="close-modal-btn">ابدأ!</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
